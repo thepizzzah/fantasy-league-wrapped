@@ -2,6 +2,14 @@
 
 A Claude skill that turns your fantasy football league's regular season into a "wrapped"-style recap page you can send to the group chat. It works with **Sleeper, ESPN and Yahoo** leagues.
 
+**[See the live demo →](https://thepizzzah.github.io/fantasy-league-wrapped/demo/)** (a real 12-team dynasty season, with names changed)
+
+[![League Wrapped demo](images/hero.png)](https://thepizzzah.github.io/fantasy-league-wrapped/demo/)
+
+| One player vs a whole team | Starts vs sits | A report card for every team |
+|---|---|---|
+| ![One player outscored a whole team](images/one-player.png) | ![Lineup efficiency for every manager](images/starts-vs-sits.png) | ![Team report card](images/report-card.png) |
+
 It uses your league's real data to build one scrolling page:
 
 - **Results:** top games, weekly highs and lows, luck (all-play vs actual record)
