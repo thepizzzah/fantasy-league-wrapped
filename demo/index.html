@@ -90,6 +90,7 @@
   .wk .hi{font-weight:900;font-size:13px;margin-top:6px;color:var(--lime)}
   .wk .lo{font-weight:900;font-size:13px;margin-top:6px;color:var(--pink)}
   .wk .sc{opacity:.7;font-size:11px}
+  .wk .hi,.wk .lo{overflow-wrap:anywhere}
   .wk.cam{outline:4px solid var(--pink)}
 
   /* luck */
@@ -275,12 +276,28 @@
     .tiles{grid-template-columns:repeat(2,1fr)}
     .vs,.two,.split,.yw,.roasts{grid-template-columns:1fr}
     .vs .mid{padding:0;text-align:center}
-    .weeks{grid-template-columns:repeat(7,1fr)}
+    .weeks{grid-template-columns:repeat(7,minmax(0,1fr))}
     .picks,.shames,.aw,.callouts{grid-template-columns:1fr}
     .stats{grid-template-columns:repeat(2,1fr)}
     nav{display:none}
     .lr{grid-template-columns:110px 1fr 1fr 54px}.legend{margin-left:110px;width:calc(100% - 164px)}
     .ir{grid-template-columns:110px 1fr 30px}.ir .dots i{width:16px;height:16px}
+  }
+  /* phones: keep every grid inside the screen */
+  @media (max-width:900px){
+    .yw{grid-template-columns:minmax(0,1fr)}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grades{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+    .gr{padding:10px 4px}
+    .gb{grid-template-columns:minmax(0,1fr)}
+    .yw .hero .tn,.st .v,.st .s,.sitline,.gb .it{overflow-wrap:anywhere}
+    .tri{grid-template-columns:52px minmax(0,1fr)}
+  }
+  @media (max-width:600px){.weeks{grid-template-columns:repeat(2,minmax(0,1fr))}.grades{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:600px){
+    .lsr{grid-template-columns:minmax(0,1fr) 60px 96px;grid-template-areas:"n l r" "b b b";row-gap:6px}
+    .lsr>:nth-child(1){grid-area:n}.lsr>:nth-child(2){grid-area:b}.lsr>:nth-child(3){grid-area:l}.lsr>:nth-child(4){grid-area:r}
+    .lsr.h>:nth-child(2){display:none}
   }
 </style>
 </head>
@@ -642,7 +659,7 @@ document.getElementById('luckchart').innerHTML=byLuck.map(t=>{
 
 
 const byEff=[...TEAMS].sort((a,b)=>b.eff-a.eff);
-document.getElementById('lschart').innerHTML=`<div class="lsr h"><div>Manager</div><div>Lineup efficiency</div><div style="text-align:right">Left on bench</div><div>Record → best lineup</div></div>`+byEff.map(t=>`<div class="lsr rv"><div class="nm">${t.owner}</div><div class="track"><i style="width:${(t.eff-70)/20*100}%"></i><span>${t.eff.toFixed(1)}%</span></div><div class="lf">${t.left.toFixed(1)}</div><div class="cb">${t.rec} → <b>${t.could}</b></div></div>`).join('');
+document.getElementById('lschart').innerHTML=`<div class="lsr h"><div>Manager</div><div>Lineup efficiency</div><div style="text-align:right">Left on bench</div><div>Record → best lineup</div></div>`+byEff.map(t=>`<div class="lsr rv"><div class="nm">${t.owner}</div><div class="track"><i style="width:${(t.eff-70)/20*80}%"></i><span>${t.eff.toFixed(1)}%</span></div><div class="lf">${t.left.toFixed(1)}</div><div class="cb">${t.rec} → <b>${t.could}</b></div></div>`).join('');
 
 const BOX=[["WaiverHawk",91,12,6,5],["PuntPete",84,12,5,8],["GusBus",78,22,9,10],["RickyRedZone",76,15,9,14],["DolphinDan",74,14,8,2],["KevKnowsBall",73,16,10,11],["NateTheGreat",72,18,6,6],["BenchBoss",70,20,7,18],["TradeBaitTy",70,15,9,9],["TacoTom",69,13,9,14],["IronMike",56,14,6,11],["RebuildRob",44,23,9,10]];
 const board=(id,i,max,col,lab)=>{document.getElementById(id).innerHTML=[...BOX].sort((a,b)=>b[i]-a[i]).map(r=>`<div class="br"><div class="nm">${r[0]}</div><div class="t"><i style="width:${r[i]/max*100}%;background:${col}"></i></div><div class="v">${lab(r)}</div></div>`).join('')};
