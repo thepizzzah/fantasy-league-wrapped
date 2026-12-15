@@ -123,6 +123,6 @@ Sections, in this order. Skip any the data can't support.
 
 ## 5. Deliver
 
-Check the page at desktop and phone widths: no console errors and no sideways scrolling. If you have a way to publish it as a shareable link, such as an artifact or page publishing tool, publish it and tell the user how to make the link public. Otherwise give them the HTML file; it opens in any browser.
+Check the page at desktop and phone widths: no console errors, and at 375px no element extends past the screen edge (a hidden overflow can cut content off without any sideways scroll). Check every team in the team picker. If you have a way to publish it as a shareable link, such as an artifact or page publishing tool, publish it and tell the user how to make the link public. Otherwise give them the HTML file; it opens in any browser.
 
 When the user asks for changes or more stats, put the new stat in the section it belongs to. Don't change sections that already work.
